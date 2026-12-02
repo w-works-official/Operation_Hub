@@ -4079,6 +4079,7 @@
 
   const SELLPIA_OPTIONAL_HEADERS = Object.freeze({
     integratedAvailableStock:['통합가용재고', '통합판매가능재고', '통합가용수량'],
+    note:['전달사항'], memo:['임의필드'],   // 2026-12-02 V3 자사코드 자리: XXX 판정용
   });
 
   function normalizeSellpiaHeader(value) {
@@ -4254,6 +4255,8 @@
           commission: cleanText(sellpiaCell(row, columnMap, 'commission')),
           purchase_vat: cleanText(sellpiaCell(row, columnMap, 'purchaseVat')),
           sale_status: saleStatus,
+          note: cleanText(sellpiaCell(row, columnMap, 'note')),
+          memo: cleanText(sellpiaCell(row, columnMap, 'memo')),
           source_file_name: fileName
         }
       });
