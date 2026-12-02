@@ -15,7 +15,8 @@
     orderUnit:['발주단위'], minimumOrderUnit:['최소발주수량', '최소발주단위']
   });
   const OPTIONAL_HEADERS = Object.freeze({
-    integratedAvailableStock:['통합가용재고', '통합판매가능재고', '통합가용수량']
+    integratedAvailableStock:['통합가용재고', '통합판매가능재고', '통합가용수량'],
+    note:['전달사항'], memo:['임의필드']   // 2026-12-02 V3 자사코드 자리: XXX(전달사항·임의필드 둘 다) 판정용
   });
 
   function clean(value) { return String(value ?? '').trim(); }
@@ -189,6 +190,8 @@
           commission:clean(cell(source, columns, 'commission')),
           purchase_vat:clean(cell(source, columns, 'purchaseVat')),
           sale_status:discontinued ? '단종' : soldOut ? '품절' : '정상',
+          note:clean(cell(source, columns, 'note')),
+          memo:clean(cell(source, columns, 'memo')),
           source_file_name:fileName
         }
       });
